@@ -1,0 +1,143 @@
+/*
+  Demo-Gestaltung für das Formulartool (SmartWe-Einbettung)
+  Demoseite der mpl Software GmbH. Keine Originalvorlage des Kunden.
+
+  HINWEIS: Die Klassennamen unten sind Platzhalter. Vor dem Einsatz
+  bitte mit der Beispieldatei des Formulartools abgleichen und die
+  Selektoren entsprechend anpassen.
+*/
+
+@import url("https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&display=swap");
+
+body,
+.formular,
+.formular * {
+  font-family: "Montserrat", "Helvetica Neue", Arial, sans-serif;
+  color: #373A36;
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  padding: 16px;
+  background: #F6F0E6;
+  font-size: 16px;
+  line-height: 1.5;
+}
+
+/* Beschriftung über dem Eingabefeld */
+.formular label,
+.formular .feld-label {
+  display: block;
+  font-weight: 600;
+  margin: 0 0 6px;
+  font-size: 16px;
+}
+
+.formular .pflicht {
+  color: #CE1723;
+}
+
+/* Eingabefelder: volle Breite, maximal 420 px, mindestens 44 px hoch */
+.formular input[type="text"],
+.formular input[type="email"],
+.formular input[type="tel"],
+.formular select,
+.formular textarea {
+  display: block;
+  width: 100%;
+  max-width: 420px;
+  min-height: 44px;
+  padding: 10px 12px;
+  margin: 0 0 16px;
+  font: inherit;
+  font-size: 16px;
+  color: #373A36;
+  background: #FFFFFF;
+  border: 1px solid #878DAB;
+  border-radius: 4px;
+}
+
+.formular input:focus,
+.formular select:focus,
+.formular textarea:focus {
+  outline: 3px solid #F2A900;
+  outline-offset: 2px;
+}
+
+/* Fehlermeldungen */
+.formular .fehler,
+.formular .error {
+  display: block;
+  color: #CE1723;
+  font-size: 14px;
+  margin: -10px 0 14px;
+}
+
+.formular input[aria-invalid="true"] {
+  border-color: #CE1723;
+}
+
+/* Buttons: volle Breite auf dem Smartphone */
+.formular button,
+.formular input[type="submit"],
+.formular .button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  max-width: 420px;
+  min-height: 44px;
+  padding: 10px 24px;
+  font: inherit;
+  font-size: 16px;
+  font-weight: 600;
+  color: #FFFFFF;
+  background: #634FA3;
+  border: 0;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.formular button:hover,
+.formular input[type="submit"]:hover,
+.formular .button:hover {
+  background: #4F3A86;
+}
+
+.formular button:focus-visible,
+.formular input[type="submit"]:focus-visible {
+  outline: 3px solid #F2A900;
+  outline-offset: 2px;
+}
+
+/* Checkboxen und Gruppen */
+.formular .gruppe-titel {
+  font-weight: 700;
+  font-size: 17px;
+  margin: 20px 0 10px;
+  color: #4F3A86;
+}
+
+/* Smartphone: einspaltig, Schrift mindestens 16 px */
+@media (max-width: 600px) {
+  body {
+    padding: 12px;
+  }
+  .formular input[type="text"],
+  .formular input[type="email"],
+  .formular select {
+    max-width: 100%;
+  }
+  .formular button,
+  .formular input[type="submit"] {
+    max-width: 100%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+    animation: none !important;
+  }
+}
