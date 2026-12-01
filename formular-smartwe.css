@@ -1,143 +1,215 @@
-/*
-  Demo-Gestaltung für das Formulartool (SmartWe-Einbettung)
-  Demoseite der mpl Software GmbH. Keine Originalvorlage des Kunden.
-
-  HINWEIS: Die Klassennamen unten sind Platzhalter. Vor dem Einsatz
-  bitte mit der Beispieldatei des Formulartools abgleichen und die
-  Selektoren entsprechend anpassen.
-*/
+/* Lansinoh Probenpaket fuer Apotheken - Gestaltung fuer das SmartWe-Online-Formular
+   Demoseite der mpl Software GmbH. Keine Originalvorlage des Kunden.
+   Struktur und Klassen entsprechen der Beispieldatei default.css des Formulartools.
+   Farben aus dem Lansinoh-Logo und der Vorlagenseite:
+   Creme #F6F0E6, Anthrazit #373A36, Violett #664EA4, Rot #CE1723, Blaugrau #878DAB. */
 
 @import url("https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&display=swap");
 
-body,
-.formular,
-.formular * {
-  font-family: "Montserrat", "Helvetica Neue", Arial, sans-serif;
-  color: #373A36;
-  box-sizing: border-box;
+html, body
+{
+font-family:Montserrat, "Helvetica Neue", Arial, sans-serif;
+font-size:16px;
+color:#373A36;
+background-color:#F6F0E6;
+margin:0px;
+padding:12px;
+line-height:1.5;
 }
 
-body {
-  margin: 0;
-  padding: 16px;
-  background: #F6F0E6;
-  font-size: 16px;
-  line-height: 1.5;
+/* Layout: Beschriftung ueber dem Feld, Felder untereinander */
+div
+{
+display:block;
 }
 
-/* Beschriftung über dem Eingabefeld */
-.formular label,
-.formular .feld-label {
-  display: block;
-  font-weight: 600;
-  margin: 0 0 6px;
-  font-size: 16px;
+div div,
+div div div,
+div div div div
+{
+display:block;
 }
 
-.formular .pflicht {
-  color: #CE1723;
+div.errordiv
+{
+display:none;
+width:auto;
+margin-left:0px;
+}
+
+div.validationError
+{
+display:block;
+color:#CE1723;
+font-size:14px;
+margin:-10px 0px 14px 0px;
+}
+
+.textCell
+{
+width:100%;
+}
+
+.formlabel
+{
+display:block;
+min-width:0px;
+margin:0px 0px 6px 0px;
+font-weight:600;
+font-size:16px;
+color:#373A36;
+}
+
+.formlabelerror
+{
+color:#CE1723;
 }
 
 /* Eingabefelder: volle Breite, maximal 420 px, mindestens 44 px hoch */
-.formular input[type="text"],
-.formular input[type="email"],
-.formular input[type="tel"],
-.formular select,
-.formular textarea {
-  display: block;
-  width: 100%;
-  max-width: 420px;
-  min-height: 44px;
-  padding: 10px 12px;
-  margin: 0 0 16px;
-  font: inherit;
-  font-size: 16px;
-  color: #373A36;
-  background: #FFFFFF;
-  border: 1px solid #878DAB;
-  border-radius: 4px;
+input[type='text'],
+input[type='email'],
+input[type='tel'],
+select,
+textarea
+{
+display:block;
+font-family:Montserrat, "Helvetica Neue", Arial, sans-serif;
+font-size:16px;
+color:#373A36;
+background-color:#FFFFFF;
+border:1px solid #878DAB;
+border-radius:6px;
+min-height:44px;
+height:44px;
+box-sizing:border-box;
+padding:8px 12px;
+width:100%;
+max-width:420px;
+margin:0px 0px 16px 0px;
 }
 
-.formular input:focus,
-.formular select:focus,
-.formular textarea:focus {
-  outline: 3px solid #F2A900;
-  outline-offset: 2px;
+.forminput
+{
+width:100%;
+max-width:420px;
 }
 
-/* Fehlermeldungen */
-.formular .fehler,
-.formular .error {
-  display: block;
-  color: #CE1723;
-  font-size: 14px;
-  margin: -10px 0 14px;
+.forminputerror
+{
+background-color:#FBE9EA;
+border-color:#CE1723;
 }
 
-.formular input[aria-invalid="true"] {
-  border-color: #CE1723;
+input[type='checkbox']
+{
+width:20px;
+height:20px;
+accent-color:#664EA4;
 }
 
-/* Buttons: volle Breite auf dem Smartphone */
-.formular button,
-.formular input[type="submit"],
-.formular .button {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 100%;
-  max-width: 420px;
-  min-height: 44px;
-  padding: 10px 24px;
-  font: inherit;
-  font-size: 16px;
-  font-weight: 600;
-  color: #FFFFFF;
-  background: #634FA3;
-  border: 0;
-  border-radius: 6px;
-  cursor: pointer;
+textarea
+{
+min-height:96px;
+height:auto;
 }
 
-.formular button:hover,
-.formular input[type="submit"]:hover,
-.formular .button:hover {
-  background: #4F3A86;
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible
+{
+outline:3px solid #F2A900;
+outline-offset:2px;
 }
 
-.formular button:focus-visible,
-.formular input[type="submit"]:focus-visible {
-  outline: 3px solid #F2A900;
-  outline-offset: 2px;
+/* Buttons: volle Breite, mindestens 44 px hoch */
+input[type='submit']
+{
+display:inline-flex;
+align-items:center;
+justify-content:center;
+width:100%;
+max-width:420px;
+min-height:44px;
+padding:10px 24px;
+font-family:Montserrat, "Helvetica Neue", Arial, sans-serif;
+font-size:16px;
+font-weight:600;
+color:#FFFFFF;
+background-color:#664EA4;
+border:0px;
+border-radius:999px;
+cursor:pointer;
 }
 
-/* Checkboxen und Gruppen */
-.formular .gruppe-titel {
-  font-weight: 700;
-  font-size: 17px;
-  margin: 20px 0 10px;
-  color: #4F3A86;
+input[type='submit']:hover
+{
+background-color:#4F3A86;
+}
+
+input[type='submit']:focus-visible
+{
+outline:3px solid #F2A900;
+outline-offset:2px;
+}
+
+.formbutton
+{
+float:none;
+}
+
+/* Meldungen */
+.validationmsg
+{
+font-size:14px;
+font-weight:600;
+background-color:#FBE9EA;
+color:#CE1723;
+border-radius:6px;
+padding:10px 12px;
+margin:0px 0px 16px 0px;
+text-align:left;
+}
+
+.infomsg
+{
+font-size:14px;
+font-weight:600;
+background-color:#EFEAF7;
+color:#4F3A86;
+border-radius:6px;
+padding:10px 12px;
+margin:0px 0px 16px 0px;
+text-align:left;
 }
 
 /* Smartphone: einspaltig, Schrift mindestens 16 px */
-@media (max-width: 600px) {
-  body {
-    padding: 12px;
-  }
-  .formular input[type="text"],
-  .formular input[type="email"],
-  .formular select {
-    max-width: 100%;
-  }
-  .formular button,
-  .formular input[type="submit"] {
-    max-width: 100%;
-  }
+@media (max-width:600px)
+{
+html, body
+{
+padding:8px;
 }
 
-@media (prefers-reduced-motion: reduce) {
-  * {
-    transition: none !important;
-    animation: none !important;
-  }
+input[type='text'],
+input[type='email'],
+input[type='tel'],
+select,
+.forminput
+{
+max-width:100%;
+}
+
+input[type='submit']
+{
+max-width:100%;
+}
+}
+
+@media (prefers-reduced-motion:reduce)
+{
+*
+{
+transition:none !important;
+animation:none !important;
+}
 }
